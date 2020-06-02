@@ -23,7 +23,7 @@ In order to be able to test my timer, I used a Stream<int> periodic function tha
 I’ve implemented this task using two methods: [state & stateful widgets](https://github.com/basmagamil/uduria_connected_car) and BLoC with stateless widgets.
 
 ### 1. With states:
-[Check here.] (https://github.com/basmagamil/uduria_connected_car)
+[Check here.](https://github.com/basmagamil/uduria_connected_car)
 
 ### 2. With BLoC:
 **A. Event:**
