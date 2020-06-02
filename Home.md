@@ -1,4 +1,4 @@
-# Welcome to the uduria_connected_car wiki!
+# Welcome to the uduria_connected_car_bloc wiki!
 
 ## About the App
 
@@ -7,9 +7,11 @@ This Flutter mobile application acts as a speedometer that measures the speed of
 ## App Components
 
 **1. Speedometer:**
+
 The speed of the device was measured using geolocator flutter plugin. It provides specific access to the device location. I’ve used the speed that can be found in the current position object that I got from this plugin.
 
 **2. Measuring the time the vehicle takes to go from a specific speed (10 km/h) to another (30 km/h) and vice versa:**
+
 I used a stopwatch that resets and starts counting when the vehicle passes 10 and stops it reaches 30 and another that does the opposite. I listen to the position stream of the geolocator plugin, and based on it I start/stop the stopwatch. I use a timer periodic function to update my duration state each second.
 
 There is a tolerance window that should be adjusted according to the device accuracy, this window is the window in which the stopwatch will be stopped/started. I have set the tolerance to be 0 in my application, which means the stopwatch will start when it hits exactly 10 or 30. This variable can be easily changed.
