@@ -14,7 +14,7 @@ The speed of the device was measured using the geolocator flutter plugin. It pro
 
 I've used a stopwatch that resets and starts counting when the vehicle passes 10 and stops when it reaches 30 and another that does the opposite. I listen to the position stream of the geolocator plugin, and based on it I start/stop the stopwatch. I use a timer periodic function to update my duration state each second.
 
-There is a tolerance window that should be adjusted according to the device accuracy, this window is the window in which the stopwatch will be stopped/started. I have set the tolerance to be 0 in my application, which means the stopwatch will start/stop when it hits exactly 10 or 30. This variable can be easily changed.
+In order to specify whether the device is accelerating or decelerating, and to consequently decide on which stopwatch to start, I've used a flag that's true when the speed is less than 10 and is false when the speed is higher than 30. This flag implies that when the speed is less than 10, if it were to approach 10 again it must be accelerating then. And also that if the speed is higher than 30, then if it were to approach 30 again it must be decelerating. So my logic is to check this flag when the speed is between 10 and 30, if the flag is true then stopwatch1 should be counting, and if the flag is false then stopwatch2 should be counting.
 
 ## Testing
 
